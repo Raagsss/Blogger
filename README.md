@@ -1,21 +1,63 @@
-# CA Monk - Blog Application Assignment
+# Blogger - Blog Application
 
-Welcome to the CA Monk Blog Application assignment! This project tests your ability to build a modern React application with state management, styling, and component libraries.
+A modern, responsive blog application built with React, TypeScript, TanStack Query, and Tailwind CSS. This application allows users to view, create, and manage blog posts with a clean and intuitive interface.
 
-## Installation
+## Features
+
+- ✅ **View All Blogs** - Browse through all available blog posts in a sidebar list
+- ✅ **Blog Details** - View individual blog posts with full content, metadata, and author information
+- ✅ **Create Blogs** - Create new blog posts with title, description, content, cover image, categories, and author name
+- ✅ **Dynamic Author Display** - Author names and avatars are dynamically generated
+- ✅ **Loading States** - Skeleton loaders for better UX during data fetching
+- ✅ **Error Handling** - Comprehensive error handling with user-friendly messages
+- ✅ **Responsive Design** - Fully responsive layout that works on all devices
+
+## Tech Stack
+
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **TanStack Query** - Server state management and data fetching
+- **React Router** - Client-side routing
+- **Tailwind CSS** - Utility-first CSS framework
+- **shadcn/ui** - High-quality UI components
+- **date-fns** - Date formatting utilities
+- **lucide-react** - Icon library
+- **JSON Server** - Mock REST API
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── ui/              # shadcn/ui components
+│   ├── BlogCard.tsx     # Individual blog card component
+│   ├── BlogList.tsx     # Sidebar blog list
+│   ├── BlogDetail.tsx   # Single blog view
+│   └── CreateBlog.tsx   # Create blog form
+├── hooks/
+│   └── useBlogs.ts      # TanStack Query hooks
+├── lib/
+│   ├── api.ts          # API service layer
+│   └── utils.ts        # Utility functions
+├── pages/
+│   ├── Home.tsx        # Home page
+│   └── BlogPage.tsx     # Blog detail page wrapper
+└── App.tsx             # Main app component
+```
+
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- Git
-- React.js knowledge
-- Familiarity with TanStack Query, Tailwind CSS, and shadcn/ui.
 
-### Setup Instructions
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Installation
 
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd camonk-interview
+   cd Frontend-Interview
    ```
 
 2. **Install dependencies**
@@ -23,66 +65,21 @@ Welcome to the CA Monk Blog Application assignment! This project tests your abil
    npm install
    ```
 
-3. **Install required libraries for the assignment** , ie, TanStack Query, Tailwind CSS, and  shadcn/ui
-4. **Start the JSON Server (Backend API)**
+3. **Start the JSON Server (Backend API)**
    ```bash
    npm run server
    ```
    The API will run on `http://localhost:3001`
 
-5. **Start the Development Server (in a new terminal)**
+4. **Start the Development Server** (in a new terminal)
    ```bash
    npm run dev
    ```
-   The app will run on `http://localhost:5173`
+   The app will be available at `http://localhost:5173`
 
-## Assignment Tasks
+## API Endpoints
 
-You are required to build a blog application with the following features:
-
-### Required Technologies
-- ✅ **TanStack Query** - For server state management and data fetching
-  - 📚 [Documentation](https://tanstack.com/query/latest)
-- ✅ **Tailwind CSS** - For styling
-  - 📚 [Documentation](https://tailwindcss.com/docs)
-- ✅ **shadcn/ui** - For UI components
-  - 📚 [Documentation](https://ui.shadcn.com/)
-
-## UI Reference
-
-Here's a reference design for the blog application layout:
-
-![Blog Reference](image.png)
-
-**Left Panel:** Blog list view showing blog cards with category, title, and description  
-**Right Panel:** Blog detail view displaying cover image, full content
-
-UI IMAGE - ![UI-refernece](ui.jpeg)
-
-> **Note:** This is just a reference design. Your implementation does not have to look exactly like this. 
-
-For the blog content, use plain text — no need to use HTML-formatted text.
-
-### Tasks to Complete
-
-#### 1. **Get All Blogs**
-- Create a component to display all blogs using `GET /blogs`
-- Use TanStack Query for data fetching
-- Handle loading and error states
-
-#### 2. **Get Blog by ID**
-- Implement single blog view using `GET /blogs/:id`
-- Use TanStack Query for data fetching
-
-#### 3. **Create a New Blog**
-- Build a form to create a new blog using `POST /blogs`
-- Invalidate queries after successful creation
-
-> Organize your components in a suitable file structure within the `src/` directory.
-
-### API Endpoints
-
-The JSON Server provides the following endpoints:
+The application uses the following JSON Server endpoints:
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -90,69 +87,54 @@ The JSON Server provides the following endpoints:
 | GET | `/blogs/:id` | Get a specific blog by ID |
 | POST | `/blogs` | Create a new blog |
 
-### Evaluation Criteria
+## Blog Object Structure
 
-Your submission will be evaluated on:
-- ✅ Correct implementation of TanStack Query hooks
-- ✅ Proper use of Tailwind CSS for styling
-- ✅ Integration of shadcn/ui components
-- ✅ Code organization and structure
-- ✅ Error handling and loading states
-- ✅ Responsive design []
-- ✅ User experience and UI polish
-
-
-
-## Sample Blog Object
-
-```json
+```typescript
 {
-  "id": 1,
-  "title": "Future of Fintech",
-  "category": ["FINANCE", "TECH"],
-  "description": "Exploring how AI and blockchain are reshaping financial services",
-  "date": "2026-01-11T09:12:45.120Z",
-  "coverImage": "https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg",
-  "content": "Full blog content..."
+  "id": string;
+  "title": string;
+  "category": string[];
+  "description": string;
+  "date": string;
+  "coverImage": string;
+  "content": string;
+  "author": string;
 }
 ```
 
-description: A short summary of the blog  
-content: The full content of the blog
+## Key Features Implementation
 
-## Tips
+### TanStack Query Integration
+- Custom hooks (`useBlogs`, `useBlog`, `useCreateBlog`) for data fetching
+- Automatic cache management and query invalidation
+- Optimistic updates on blog creation
 
-- Set up TanStack Query's `QueryClientProvider` in your app root
-- Configure Tailwind CSS properly in your config files
-- Use shadcn components like `Card`, `Button`, `Input`, etc.
-- Handle loading states with skeletons
-- Implement proper error boundaries
-- Consider using React Router for navigation (optional)
+### Component Architecture
+- Reusable UI components from shadcn/ui
+- Custom blog components with proper separation of concerns
+- Type-safe props and interfaces throughout
 
-## Submission
+### Styling
+- Tailwind CSS for responsive design
+- Consistent color scheme and spacing
+- Smooth transitions and hover effects
+- Loading skeletons for better UX
 
-Once you've completed the assignment:
-1. Ensure all tasks are working correctly
-2. Commit your changes with clear commit messages
-3. Push to your repository
-4. Share the repository link for review in the google form provided
+## Available Scripts
 
-## FAQ
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run server` - Start JSON Server
+- `npm run lint` - Run ESLint
 
-**Do I need to deploy the code?**  
-No. Simply clone the repository, commit and push your changes, and share the repository link via the Google Form.
+## Development Notes
 
-**Is it mandatory to use TypeScript and TanStack Query?**  
-Yes, using both TypeScript and TanStack Query is compulsory for this assignment.
+- The application uses TypeScript with strict mode enabled
+- All API calls are handled through TanStack Query for optimal caching and state management
+- Error boundaries and loading states are implemented throughout
+- The UI is fully responsive and follows modern design principles
 
-**Is using JSON Server mandatory, or can I create my own server?**  
-Using JSON Server is mandatory. Please use the provided JSON Server setup rather than creating your own backend.
+## License
 
-**What should I use for styling?**  
-Use **Tailwind CSS** and **shadcn/ui** for styling. You are expected to install, configure, and use both Tailwind CSS and shadcn/ui components in your implementation.
-
-**Have more questions?**  
-If you have any additional doubts, feel free to reach out at: `developer@camonk.com`.
-
-
-Good luck! 🚀
+This project is part of a frontend interview assignment.
